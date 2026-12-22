@@ -89,7 +89,7 @@ public class MainActivity extends AppCompatActivity {
 
         new Thread(() -> {
             try {
-                YoutubeDL.getInstance().execute(request, (progress, eta, line) -> {
+                YoutubeDL.getInstance().execute(request, null, (progress, eta, line) -> {
                     runOnUiThread(() -> {
                         if (progress >= 0) progressBar.setProgress((int) progress);
                         tvLog.setText(line);
